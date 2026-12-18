@@ -3,23 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Redirecting to Hotel Menu...</title>
+    <title>Opening menu...</title>
     <script>
-        // =============================================================
-        // CHANGE ONLY THIS URL BELOW TO YOUR REAL RENDER APPLICATION URL:
-        // =============================================================
-        const backendUrl = "https://magic-mandi-menu.onrender.com"; 
-        // =============================================================
+        // CHANGE ONLY THIS LINE if your menu address ever changes.
+        const backendUrl = "https://magic-mandi-menu.onrender.com";
 
-        // Grab table number from URL (e.g., ?table=5)
-        const urlParams = new URLSearchParams(window.location.search);
-        const table = urlParams.get('table');
-        
-        // Build destination link
-        const targetUrl = table ? `${backendUrl}/?table=${table}` : backendUrl;
+        // Sticker links:
+        //   Main hotel:      .../?table=5
+        //   Other hotels:    .../?r=hotel-slug&table=5
+        const p = new URLSearchParams(window.location.search);
+        const table = p.get('table');
+        const hotel = (p.get('r') || '').replace(/[^a-zA-Z0-9_-]/g, '');
 
-        // Instantly forward guest to your menu
-        window.location.replace(targetUrl);
+        let target = backendUrl + (hotel ? '/r/' + hotel : '/');
+        if (table) target += '?table=' + encodeURIComponent(table);
+
+        window.location.replace(target);
     </script>
 </head>
 <body style="font-family: system-ui, -apple-system, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #f4f4f9;">
